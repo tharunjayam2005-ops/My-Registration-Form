@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <div class="card">
+    <h1>Create an account</h1>
+
+    <!-- novalidate: turns off the browser's built-in validation bubbles so our
+         custom messages and aria-live announcements are the only feedback shown -->
+    <form id="regForm" novalidate>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          aria-describedby="nameError"
+          aria-invalid="false">
+        <!-- role="alert" + aria-live="polite": screen readers announce this text
+             as soon as it changes, without needing focus to move to it -->
+        <span class="error-text" id="nameError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          autocomplete="email"
+          aria-describedby="emailError"
+          aria-invalid="false">
+        <span class="error-text" id="emailError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          aria-describedby="passwordError"
+          aria-invalid="false">
+        <span class="error-text" id="passwordError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>Register</button>
+    </form>
+  </div>
+
+  <!-- Toast lives outside the form; role="status" is announced without
+       interrupting the user, appropriate for a non-urgent success message -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
